@@ -1,75 +1,107 @@
 .App {
   width: 100%;
+  position: relative;
+  isolation: isolate;
 }
 
-/* Global background stack, rendered once behind the whole page. */
+.App > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Global Orion Nebula background stack — strictly GPU-static for zero lag. */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: -50;
   overflow: hidden;
   pointer-events: none;
+  background-color: var(--orion-100);
+  transform: translateZ(0);
 }
 
-.backdrop .layer-canvas {
+.backdrop .layer-gradient {
   position: absolute;
   inset: 0;
-  background: var(--canvas);
+  background: linear-gradient(
+    180deg,
+    #5c3976 0%,
+    #4e2f6a 33%,
+    #2a1e56 67%,
+    #1d164d 100%
+  );
 }
 
-/* Sub-pixel dot matrix, faded out toward the bottom of the viewport. */
+.backdrop .layer-nebula {
+  position: absolute;
+  inset: 0;
+  background-image: url('/orion-nebula-bg.jpg');
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  mask-image: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.72) 0%,
+    rgb(0 0 0 / 0.96) 30%,
+    rgb(0 0 0 / 0.92) 72%,
+    rgb(0 0 0 / 0.74) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.72) 0%,
+    rgb(0 0 0 / 0.96) 30%,
+    rgb(0 0 0 / 0.92) 72%,
+    rgb(0 0 0 / 0.74) 100%
+  );
+}
+
+.backdrop .layer-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(25 18 68 / 0.2) 0%,
+    rgb(22 15 58 / 0.34) 55%,
+    rgb(18 12 48 / 0.5) 100%
+  );
+}
+
 .backdrop .layer-dots {
   position: absolute;
   inset: 0;
-  opacity: 0.4;
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  opacity: 0.22;
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
 }
 
-/* Architectural grid — unmasked, carries across every section. */
 .backdrop .layer-grid {
   position: absolute;
   inset: 0;
+  opacity: 0.5;
 }
 
-/* A single soft wash so the top of the page isn't dead flat. */
-.backdrop .layer-wash {
-  position: absolute;
-  top: -26rem;
-  left: 50%;
-  width: 76rem;
-  height: 60rem;
-  transform: translateX(-50%);
-  border-radius: 9999px;
-  opacity: 0.18;
-  filter: blur(130px);
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 70%);
-}
-
-/* Vignette — shallow, pushed to the corners. */
 .backdrop .layer-vignette {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    125% 115% at 50% 0%,
-    transparent 66%,
-    rgb(0 0 0 / 0.5) 100%
+    120% 110% at 50% 42%,
+    transparent 58%,
+    rgb(13 9 38 / 0.65) 100%
   );
 }
 
-/* On small screens the texture reads as a busy checkerboard — calm it down. */
 @media (max-width: 700px) {
+  .backdrop .layer-nebula {
+    background-position: 54% 48%;
+    opacity: 0.86;
+  }
+
   .backdrop .layer-dots {
-    opacity: 0.22;
+    opacity: 0.16;
   }
 
   .backdrop .layer-grid {
-    opacity: 0.45;
-  }
-
-  .backdrop .layer-wash {
-    width: 56rem;
-    height: 40rem;
-    opacity: 0.14;
+    opacity: 0.28;
   }
 }

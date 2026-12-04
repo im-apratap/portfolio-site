@@ -1,17 +1,17 @@
 .contact {
-  padding: 72px 24px 70px;
+  padding: 68px 24px 70px;
 }
 
 .contact-inner {
-  max-width: 1152px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .contact-grid {
-  margin-top: 56px;
+  margin-top: 38px;
   display: grid;
   grid-template-columns: 1fr 1.15fr;
-  gap: 14px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -33,12 +33,13 @@
   gap: 14px;
   border-radius: 16px;
   padding: 16px 18px;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    transform 0.3s var(--ease-out-expo);
 }
 
 .contact-channel:hover {
-  background-color: rgb(255 255 255 / 0.06);
-  border-color: rgb(255 255 255 / 0.16);
+  border-color: rgb(244 156 210 / 0.36);
+  transform: translateY(-2px);
 }
 
 .channel-icon {
@@ -48,9 +49,9 @@
   height: 34px;
   flex-shrink: 0;
   border-radius: 10px;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 255 255 / 0.8);
+  border: 1px solid rgb(244 156 210 / 0.22);
+  background: rgb(244 156 210 / 0.08);
+  color: var(--nebula-rose);
 }
 
 .channel-label {
@@ -58,14 +59,14 @@
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.35);
+  color: rgb(216 200 248 / 0.5);
   margin-bottom: 3px;
 }
 
 .channel-value {
   font-size: 14px;
   font-weight: 500;
-  color: rgb(255 255 255 / 0.75);
+  color: rgb(240 230 255 / 0.86);
   text-decoration: none;
 }
 
@@ -77,12 +78,24 @@ a.channel-value:hover {
   color: #fff;
 }
 
+.channel-value.lit::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  border-radius: 999px;
+  background: var(--nebula-peach);
+  box-shadow: 0 0 10px 2px rgb(255 179 138 / 0.6);
+  animation: pulse-soft 2.6s ease-in-out infinite;
+}
+
 .contact-socials-label {
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.3);
+  color: rgb(244 156 210 / 0.68);
   margin-bottom: 14px;
 }
 
@@ -98,7 +111,7 @@ a.channel-value:hover {
   width: 42px;
   height: 42px;
   border-radius: 999px;
-  color: rgb(255 255 255 / 0.65);
+  color: rgb(240 230 255 / 0.8);
   text-decoration: none;
   transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease,
     transform 0.25s var(--ease-out-expo);
@@ -106,8 +119,7 @@ a.channel-value:hover {
 
 .social-icon:hover {
   color: #fff;
-  background-color: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.2);
+  border-color: rgb(244 156 210 / 0.42);
   transform: translateY(-2px);
 }
 
@@ -134,7 +146,7 @@ a.channel-value:hover {
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.3);
+  color: rgb(244 156 210 / 0.72);
   margin-bottom: 4px;
 }
 
@@ -147,33 +159,34 @@ a.channel-value:hover {
 .form-group label {
   font-size: 13px;
   font-weight: 600;
-  color: rgb(255 255 255 / 0.75);
+  color: rgb(240 230 255 / 0.86);
 }
 
 .form-group input,
 .form-group textarea {
   width: 100%;
   padding: 13px 16px;
-  background: rgb(255 255 255 / 0.04);
+  background: var(--surface-deep);
   border: 1px solid var(--line);
   border-radius: 12px;
   color: #fff;
   font-size: 14px;
   font-family: var(--font-sans);
   font-weight: 400;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgb(255 255 255 / 0.28);
+  color: rgb(216 200 248 / 0.36);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: rgb(255 255 255 / 0.3);
-  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(244 156 210 / 0.58);
+  background: rgb(25 18 68 / 0.8);
+  box-shadow: 0 0 0 3px rgb(244 156 210 / 0.14);
 }
 
 .form-group textarea {
@@ -201,20 +214,22 @@ a.channel-value:hover {
 }
 
 .form-status.success {
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(244 156 210 / 0.14);
   color: #fff;
-  border-color: rgb(255 255 255 / 0.18);
+  border-color: rgb(244 156 210 / 0.36);
 }
 
 .form-status.error {
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 255 255 / 0.85);
+  background: rgb(255 179 138 / 0.1);
+  color: rgb(255 232 218 / 0.92);
+  border-color: rgb(255 179 138 / 0.32);
 }
 
 /* Footer */
 .footer {
   margin-top: 8px;
   border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgb(22 15 58 / 0.72), rgb(15 10 44 / 0.94));
   padding: 64px 24px 40px;
   position: relative;
 }
@@ -224,15 +239,19 @@ a.channel-value:hover {
   position: absolute;
   inset-inline: 0;
   top: 0;
-  height: 384px;
-  z-index: -1;
-  opacity: 0.5;
+  height: 1px;
   pointer-events: none;
-  background: radial-gradient(70% 100% at 50% 100%, rgb(255 255 255 / 0.09), transparent 70%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(244 156 210 / 0.4),
+    rgb(255 179 138 / 0.3),
+    transparent
+  );
 }
 
 .footer-inner {
-  max-width: 1152px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -261,7 +280,7 @@ a.channel-value:hover {
 .footer-tagline {
   font-size: 13px;
   line-height: 1.65;
-  color: rgb(255 255 255 / 0.4);
+  color: rgb(224 210 250 / 0.62);
   text-wrap: pretty;
 }
 
@@ -278,8 +297,8 @@ a.channel-value:hover {
   border-radius: 999px;
   padding: 6px 12px;
   font-size: 12.5px;
-  color: rgb(255 255 255 / 0.6);
-  background: rgb(255 255 255 / 0.035);
+  color: rgb(240 230 255 / 0.8);
+  background: rgb(42 30 86 / 0.55);
   border: 1px solid var(--line);
 }
 
@@ -294,13 +313,13 @@ a.channel-value:hover {
   font-size: 9.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.3);
+  color: rgb(244 156 210 / 0.62);
   margin-bottom: 4px;
 }
 
 .footer-col a {
   font-size: 13px;
-  color: rgb(255 255 255 / 0.45);
+  color: rgb(224 210 250 / 0.68);
   text-decoration: none;
   width: fit-content;
   transition: color 0.25s ease;
@@ -313,16 +332,36 @@ a.channel-value:hover {
 .footer-legal {
   margin-top: 56px;
   padding-top: 24px;
-  border-top: 1px solid rgb(255 255 255 / 0.06);
+  border-top: 1px solid var(--line-soft);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  align-items: center;
+  gap: 10px 24px;
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.25);
+  color: rgb(216 200 248 / 0.48);
+}
+
+.footer-palette {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.footer-swatches span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.28);
 }
 
 @media (max-width: 900px) {

@@ -84,9 +84,14 @@ const Contact = () => {
       <section id="contact" className="contact">
         <div className="contact-inner">
           <SectionHead
+            index="06"
             eyebrow="Contact"
-            title={<>Nothing is upsold. Let's just build.</>}
-            description="I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions."
+            title={
+              <>
+                Nothing is upsold. <span className="serif-hi">Let's just build.</span>
+              </>
+            }
+            description="I'm always open to discussing research collaborations, internships, creative ideas, or engineering opportunities."
           />
 
           <div className="contact-grid">
@@ -110,13 +115,26 @@ const Contact = () => {
                   <div className="contact-channel glass">
                     <span className="channel-icon" aria-hidden>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="channel-label">Phone</p>
+                      <a href="tel:+918210573553" className="channel-value tnum">
+                        +91-8210573553
+                      </a>
+                    </div>
+                  </div>
+                  <div className="contact-channel glass">
+                    <span className="channel-icon" aria-hidden>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <circle cx="12" cy="12" r="9" />
                         <path d="M12 8v4l3 2" />
                       </svg>
                     </span>
                     <div>
                       <p className="channel-label">Availability</p>
-                      <p className="channel-value lit">Open for opportunities</p>
+                      <p className="channel-value lit">Open to research &amp; engineering roles</p>
                     </div>
                   </div>
                   <div className="contact-channel glass">
@@ -128,7 +146,7 @@ const Contact = () => {
                     </span>
                     <div>
                       <p className="channel-label">Location</p>
-                      <p className="channel-value">Bihar, India · remote-friendly</p>
+                      <p className="channel-value">Chandi, Bihar · remote-friendly</p>
                     </div>
                   </div>
                 </div>
@@ -239,8 +257,9 @@ const Contact = () => {
                 <span>Aaditya Pratap</span>
               </div>
               <p className="footer-tagline">
-                Full-stack developer and AI security researcher. MERN, React Native,
-                Solana, generative AI — built to scale, shipped to production.
+                AI &amp; LLM security research intern at IIT (BHU), Varanasi and IIT
+                Patna, and full-stack developer. Published at LM-SHIELD ’26 (ACM AsiaCCS)
+                with a second paper under review at ACM Web Conference 2027.
               </p>
               <div className="footer-badges">
                 <span className="footer-badge">
@@ -249,8 +268,8 @@ const Contact = () => {
                   </svg>
                   18 public repos
                 </span>
-                <span className="footer-badge">AI security · 1 pub · 1 in review</span>
-                <span className="footer-badge">Open to work</span>
+                <span className="footer-badge">IIT (BHU) · IIT Patna</span>
+                <span className="footer-badge">AsiaCCS ’26 · WebConf ’27</span>
               </div>
             </div>
 
@@ -258,8 +277,10 @@ const Contact = () => {
               <p className="footer-col-title">Site</p>
               <a href="#home">Home</a>
               <a href="#about">About</a>
+              <a href="#research">Research</a>
               <a href="#skills">Skills</a>
               <a href="#projects">Projects</a>
+              <a href="#contact">Contact</a>
             </nav>
 
             <nav className="footer-col" aria-label="Elsewhere">
@@ -283,6 +304,15 @@ const Contact = () => {
 
           <div className="footer-legal">
             <span>© {new Date().getFullYear()} Aaditya Pratap</span>
+            <span className="footer-palette" title="Orion Nebula palette">
+              <span className="footer-swatches" aria-hidden>
+                <span style={{ background: '#5C3976' }} />
+                <span style={{ background: '#4E2F6A' }} />
+                <span style={{ background: '#2A1E56' }} />
+                <span style={{ background: '#1D164D' }} />
+              </span>
+              <span>M42 · Orion Nebula · 1,344 ly</span>
+            </span>
             <span>Building on Solana · researching AI security</span>
           </div>
         </div>

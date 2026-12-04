@@ -22,6 +22,7 @@ const scrollTo = (id) => {
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -33,6 +34,17 @@ const Navbar = () => {
         const max = doc.scrollHeight - window.innerHeight;
         setProgress(max > 0 ? window.scrollY / max : 0);
         setScrolled(window.scrollY > 24);
+
+        const probe = window.innerHeight * 0.35;
+        let current = LINKS[0].id;
+        for (const link of LINKS) {
+          const el = document.getElementById(link.id);
+          if (!el) continue;
+          if (el.getBoundingClientRect().top <= probe) {
+            current = link.id;
+          }
+        }
+        setActiveSection(current);
       });
     };
     onScroll();
@@ -65,12 +77,13 @@ const Navbar = () => {
   const handleNavClick = (e, id) => {
     e.preventDefault();
     setMenuOpen(false);
+    setActiveSection(id);
     scrollTo(id);
   };
 
   return (
     <>
-      {/* Scroll progress — full-bleed, pinned to the very top of the viewport. */}
+      {/* Scroll progress — full-bleed cosmic spectrum pinned to the top edge. */}
       <span
         className="scroll-progress"
         style={{ transform: `scaleX(${progress})` }}
@@ -99,6 +112,8 @@ const Navbar = () => {
               <a
                 key={link.id}
                 href={`#${link.id}`}
+                className={activeSection === link.id ? 'active' : ''}
+                aria-current={activeSection === link.id ? 'location' : undefined}
                 onClick={(e) => handleNavClick(e, link.id)}
               >
                 {link.label}

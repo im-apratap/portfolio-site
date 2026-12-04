@@ -1,20 +1,18 @@
 .about {
-  /* Asymmetric: short top keeps the previous section's tail visible longer,
-     tall bottom gives the next section's heading clear air. */
-  padding: 72px 24px 84px;
+  padding: 68px 24px 76px;
 }
 
 .about-inner {
-  max-width: 1152px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .about-grid {
-  margin-top: 56px;
+  margin-top: 40px;
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 14px;
-  align-items: start;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  align-items: stretch;
 }
 
 .about-card {
@@ -23,63 +21,121 @@
 
 .about-card-pad {
   padding: 28px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.about-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .about-eyebrow {
-  margin-bottom: 18px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.3);
+  color: var(--nebula-rose);
+}
+
+.about-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--nebula-peach);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 179 138 / 0.28);
+  background: rgb(255 179 138 / 0.08);
 }
 
 .about-para {
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.75;
-  color: rgb(255 255 255 / 0.6);
+  color: rgb(236 226 255 / 0.82);
   text-wrap: pretty;
 }
 
 .about-para + .about-para {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
-.about-side {
+.about-para strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.about-highlights {
+  margin-top: auto;
+  padding-top: 22px;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
+.about-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(240 230 255 / 0.85);
+  background: var(--surface-deep);
+  border: 1px solid var(--line);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-highlight svg {
+  color: var(--nebula-rose);
+}
+
+.about-highlight:hover {
+  color: #fff;
+  border-color: rgb(244 156 210 / 0.4);
+}
+
+/* Tabular telemetry spec sheet inspired by the Orion Nebula card footer */
 .about-facts {
   list-style: none;
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .about-facts li {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 11px 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
 }
 
 .about-facts li + li {
-  border-top: 1px solid rgb(255 255 255 / 0.06);
+  border-top: 1px solid var(--line-soft);
 }
 
 .fact-key {
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgb(255 255 255 / 0.35);
+  color: rgb(218 202 248 / 0.52);
+  flex-shrink: 0;
 }
 
 .fact-val {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
-  color: rgb(255 255 255 / 0.75);
+  color: rgb(244 236 255 / 0.9);
+  text-align: right;
 }
 
 .fact-val.lit {
@@ -93,47 +149,32 @@
   height: 6px;
   margin-left: 8px;
   border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.4);
+  background: var(--nebula-peach);
   animation: pulse-soft 2.6s ease-in-out infinite;
 }
 
-.about-highlights {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.about-highlight {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border-radius: 999px;
-  padding: 10px 16px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: rgb(255 255 255 / 0.65);
-  transition: color 0.25s ease, background-color 0.25s ease;
-  width: fit-content;
-}
-
-.about-highlight:hover {
-  color: #fff;
-  background-color: rgb(255 255 255 / 0.06);
-}
-
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .about {
-    padding: 56px 20px 64px;
+    padding: 52px 20px 60px;
   }
 
   .about-card-pad {
     padding: 22px 20px;
+  }
+
+  .about-facts li {
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 0;
+  }
+
+  .fact-val {
+    text-align: left;
   }
 }

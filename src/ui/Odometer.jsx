@@ -5,14 +5,19 @@ import { useEffect, useRef, useState } from 'react';
  * then keeps ticking toward `value` as it changes. Tabular figures keep
  * the width steady while digits roll.
  */
-const Odometer = ({ value, digits = 0, duration = 1400 }) => {
-  const [display, setDisplay] = useState(0);
+const Odometer = ({ value, digits = 0, duration = 1100 }) => {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const [display, setDisplay] = useState(() => (prefersReduced ? value : 0));
   const ref = useRef(null);
   const startedRef = useRef(false);
   const fromRef = useRef(0);
   const rafRef = useRef(0);
 
   useEffect(() => {
+    if (prefersReduced) return undefined;
     const node = ref.current;
     if (!node) return undefined;
 
@@ -25,7 +30,6 @@ const Odometer = ({ value, digits = 0, duration = 1400 }) => {
         const start = performance.now();
         const tick = (now) => {
           const t = Math.min((now - start) / duration, 1);
-          // ease-out expo
           const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
           const current = from + (value - from) * eased;
           setDisplay(current);
@@ -38,7 +42,7 @@ const Odometer = ({ value, digits = 0, duration = 1400 }) => {
         rafRef.current = requestAnimationFrame(tick);
         observer.disconnect();
       },
-      { threshold: 0.4 }
+      { threshold: 0.25 }
     );
 
     observer.observe(node);
@@ -46,9 +50,10 @@ const Odometer = ({ value, digits = 0, duration = 1400 }) => {
       observer.disconnect();
       cancelAnimationFrame(rafRef.current);
     };
-  }, [value, duration]);
+  }, [value, duration, prefersReduced]);
 
-  const shown = Math.round(display).toLocaleString('en-US').padStart(digits, '\u2007');
+  const activeValue = prefersReduced ? value : display;
+  const shown = Math.round(activeValue).toLocaleString('en-US').padStart(digits, '\u2007');
 
   return (
     <span ref={ref} className="odometer tnum">

@@ -1,0 +1,169 @@
+.altitude-rail {
+  display: none;
+}
+
+@media (min-width: 1420px) {
+  .altitude-rail {
+    position: fixed;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 88px;
+    pointer-events: auto;
+    user-select: none;
+  }
+
+  .altitude-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .altitude-gauge {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .altitude-gauge span {
+    display: block;
+    width: 6px;
+    height: 1px;
+    background: rgb(255 255 255 / 0.25);
+  }
+
+  .altitude-gauge span.major {
+    width: 10px;
+    background: rgb(244 156 210 / 0.65);
+  }
+
+  .altitude-readout {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .altitude-current {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .altitude-total {
+    color: rgb(232 214 255 / 0.42);
+  }
+
+  .altitude-axis {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 8px 0;
+  }
+
+  .altitude-line {
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgb(244 156 210 / 0.45) 0%,
+      rgb(255 255 255 / 0.14) 55%,
+      rgb(255 255 255 / 0.06) 100%
+    );
+    pointer-events: none;
+  }
+
+  .altitude-stop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    border: none;
+    padding: 3px 0;
+    cursor: pointer;
+    text-align: left;
+    color: rgb(232 214 255 / 0.42);
+    transition: color 0.25s ease;
+  }
+
+  .altitude-tick {
+    position: relative;
+    z-index: 1;
+    width: 9px;
+    height: 1px;
+    background: rgb(255 255 255 / 0.28);
+    transition: width 0.3s var(--ease-out-expo), background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .altitude-stop:hover {
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .altitude-stop:hover .altitude-tick {
+    width: 15px;
+    background: rgb(244 156 210 / 0.85);
+  }
+
+  .altitude-stop.active {
+    color: #fff;
+  }
+
+  .altitude-stop.active .altitude-tick {
+    width: 18px;
+    height: 2px;
+    background: linear-gradient(90deg, #f49cd2, #ffb38a);
+    box-shadow: 0 0 10px rgb(244 156 210 / 0.65);
+  }
+
+  .altitude-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .altitude-label {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .altitude-hex {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    color: rgb(244 156 210 / 0.72);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.25s ease, max-height 0.25s ease;
+  }
+
+  .altitude-stop.active .altitude-hex,
+  .altitude-stop:hover .altitude-hex {
+    opacity: 1;
+    max-height: 14px;
+  }
+
+  .altitude-foot {
+    padding-top: 6px;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .altitude-coord {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    color: rgb(232 214 255 / 0.34);
+  }
+}

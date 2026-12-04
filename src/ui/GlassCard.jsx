@@ -1,23 +1,47 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 /**
- * Elevated panel: a faint luminance lift plus a 1px hairline. While the
- * pointer moves across it, CSS custom properties drive a specular interior
- * wash and a lit hairline edge nearest the cursor.
+ * Elevated Bento panel with pointer specular edge lighting.
+ * Caches bounding rect on pointerenter and throttles updates to rAF so
+ * moving across cards never triggers synchronous layout reflows.
  */
 const GlassCard = ({ children, className = '', as = 'div' }) => {
   const Tag = as;
   const ref = useRef(null);
+  const rectRef = useRef(null);
+  const rafRef = useRef(0);
+  const coordsRef = useRef({ x: -400, y: -400 });
+
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const onPointerEnter = useCallback((e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (ref.current) {
+      rectRef.current = ref.current.getBoundingClientRect();
+    }
+  }, []);
 
   const onPointerMove = useCallback((e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
     const node = ref.current;
     if (!node) return;
-    const rect = node.getBoundingClientRect();
-    node.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    node.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    const rect = rectRef.current || node.getBoundingClientRect();
+    rectRef.current = rect;
+    coordsRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const n = ref.current;
+      if (!n) return;
+      n.style.setProperty('--mx', `${coordsRef.current.x}px`);
+      n.style.setProperty('--my', `${coordsRef.current.y}px`);
+    });
   }, []);
 
   const onPointerLeave = useCallback(() => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = 0;
+    rectRef.current = null;
     const node = ref.current;
     if (!node) return;
     node.style.setProperty('--mx', '-400px');
@@ -28,6 +52,7 @@ const GlassCard = ({ children, className = '', as = 'div' }) => {
     <Tag
       ref={ref}
       className={`panel ${className}`}
+      onPointerEnter={onPointerEnter}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >

@@ -1,80 +1,100 @@
 .research {
-  padding: 72px 24px 84px;
+  padding: 68px 24px 76px;
 }
 
 .research-inner {
-  max-width: 880px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.pub-stream {
-  margin-top: 56px;
+.research-top-bar {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
-.pub-row {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 16px;
-}
-
-.pub-rail {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.pub-rail::before {
-  content: '';
-  position: absolute;
-  top: -18px;
-  bottom: -18px;
-  width: 1px;
-  background: rgb(255 255 255 / 0.08);
-}
-
-.pub-row:first-child .pub-rail::before {
-  top: 8px;
-}
-
-.pub-row:last-child .pub-rail::before {
-  bottom: auto;
-  height: calc(100% - 8px);
-}
-
-.pub-node {
-  position: relative;
-  z-index: 1;
-  width: 9px;
-  height: 9px;
-  margin-top: 24px;
+.research-filters {
+  display: inline-flex;
+  padding: 4px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.85);
-  box-shadow: 0 0 10px 2px rgb(255 255 255 / 0.25);
+  border: 1px solid var(--line);
+  background: var(--surface-deep);
+  gap: 4px;
 }
 
-.pub-row:first-child .pub-node {
-  box-shadow: 0 0 14px 4px rgb(255 255 255 / 0.35);
+.filter-pill {
+  border: none;
+  background: transparent;
+  color: rgb(224 210 250 / 0.68);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
+.filter-pill:hover {
+  color: #fff;
+}
+
+.filter-pill.active {
+  background: linear-gradient(135deg, rgb(244 156 210 / 0.24), rgb(255 179 138 / 0.16));
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(244 156 210 / 0.44);
+}
+
+.research-group {
+  margin-top: 38px;
+}
+
+.research-subhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(235 224 255 / 0.72);
+}
+
+.research-subindex {
+  color: var(--nebula-peach);
+}
+
+/* 2-column Bento for Internships (IIT BHU primary wide + IIT Patna secondary) */
+.exp-bento {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.exp-card,
 .pub-card {
   height: 100%;
 }
 
+.exp-pad,
 .pub-pad {
-  padding: 24px 26px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  height: 100%;
 }
 
 .pub-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -92,119 +112,216 @@
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  color: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(201 181 245 / 0.25);
+  background: rgb(201 181 245 / 0.08);
+  color: rgb(235 224 255 / 0.85);
 }
 
 .pub-status.published {
-  color: #fff;
-  background: rgb(255 255 255 / 0.07);
-  border-color: rgb(255 255 255 / 0.16);
+  color: #fff3fa;
+  background: rgb(244 156 210 / 0.18);
+  border-color: rgb(244 156 210 / 0.45);
 }
 
 .pub-venue {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: rgb(255 255 255 / 0.45);
-}
-
-.pub-date {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgb(255 255 255 / 0.35);
+  color: rgb(232 214 255 / 0.72);
 }
 
 .pub-arxiv {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  color: rgb(255 255 255 / 0.3);
+  color: var(--nebula-rose);
 }
 
 .pub-title {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
   color: #fff;
 }
 
-.pub-authors {
+.exp-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-project {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-deep);
+}
+
+.exp-project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.exp-project-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.exp-project-period {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--nebula-peach);
+}
+
+.exp-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-points li {
+  position: relative;
+  padding-left: 13px;
   font-size: 13px;
+  line-height: 1.62;
+  color: rgb(234 224 255 / 0.78);
+  text-wrap: pretty;
+}
+
+.exp-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--nebula-rose);
+  opacity: 0.8;
+}
+
+/* 2-column Bento for Publications */
+.papers-bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.pub-authors {
+  font-size: 12.5px;
   line-height: 1.6;
-  color: rgb(255 255 255 / 0.45);
+  color: rgb(224 210 250 / 0.65);
 }
 
 .pub-author.me {
-  color: rgb(255 255 255 / 0.92);
+  color: #fff;
   font-weight: 600;
 }
 
 .pub-authors-note {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: rgb(255 255 255 / 0.35);
+  font-size: 10px;
+  color: rgb(216 200 248 / 0.52);
 }
 
 .pub-abstract {
-  font-size: 14px;
-  line-height: 1.7;
-  color: rgb(255 255 255 / 0.5);
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: rgb(234 224 255 / 0.8);
   text-wrap: pretty;
 }
 
-.pub-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 26px;
-  padding: 14px 18px;
-  border: 1px solid rgb(255 255 255 / 0.06);
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.02);
-}
-
-.pub-stat {
+/* Visual benchmark micro-bars inside Publication cards */
+.bench-box {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--surface-deep);
 }
 
-.pub-stat-value {
-  font-size: 18px;
-  font-weight: 700;
-  color: #fff;
+.bench-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.pub-stat-label {
+.bench-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.35);
+  font-size: 10.5px;
+}
+
+.bench-label {
+  color: rgb(224 210 250 / 0.72);
+}
+
+.bench-val {
+  color: #fff;
+  font-weight: 600;
+}
+
+.bench-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  overflow: hidden;
+}
+
+.bench-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bench-fill.rose {
+  background: linear-gradient(90deg, var(--nebula-rose), #fff);
+}
+
+.bench-fill.peach {
+  background: linear-gradient(90deg, var(--nebula-magenta), var(--nebula-peach));
+}
+
+.bench-fill.lavender {
+  background: linear-gradient(90deg, #7c67b8, var(--nebula-lavender));
 }
 
 .pub-topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .pub-chip {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(255 255 255 / 0.04);
-  color: rgb(255 255 255 / 0.6);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(240 230 255 / 0.84);
 }
 
 .pub-actions {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 4px;
-  padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / 0.06);
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
 }
 
 .pub-link {
@@ -216,50 +333,46 @@
   text-decoration: none;
   border-radius: 999px;
   padding: 8px 16px;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .pub-link.primary {
-  background: var(--fg);
-  color: var(--canvas);
+  background: linear-gradient(135deg, #ffffff 0%, #f8e8f6 100%);
+  color: #1d164d;
+  font-weight: 700;
 }
 
 .pub-link.primary:hover {
-  background: rgb(255 255 255 / 0.85);
+  background: #ffffff;
 }
 
 .pub-link.secondary {
-  border: 1px solid rgb(255 255 255 / 0.14);
-  color: rgb(255 255 255 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(32 22 76 / 0.72);
+  color: rgb(255 255 255 / 0.9);
 }
 
 .pub-link.secondary:hover {
-  background: rgb(255 255 255 / 0.07);
+  background: rgb(78 47 106 / 0.8);
+  border-color: rgb(244 156 210 / 0.44);
   color: #fff;
+}
+
+@media (max-width: 980px) {
+  .exp-bento,
+  .papers-bento {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
   .research {
-    padding: 56px 20px 64px;
+    padding: 52px 20px 60px;
   }
 
-  .pub-stream {
-    margin-top: 40px;
-  }
-
-  .pub-row {
-    grid-template-columns: 20px 1fr;
-    gap: 12px;
-  }
-
+  .exp-pad,
   .pub-pad {
     padding: 20px;
-    gap: 12px;
-  }
-
-  .pub-stats {
-    gap: 18px;
-    padding: 12px 14px;
   }
 
   .pub-actions {

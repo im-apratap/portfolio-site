@@ -1,187 +1,87 @@
-.skills {
-  padding: 68px 24px 76px;
-}
-
-.skills-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.skills-top-bar {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.skills-filters {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-deep);
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.skills-grid {
-  margin-top: 38px;
+.bp-three-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
 }
 
-.skills-grid.two-up {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.skill-card {
-  height: 100%;
-}
-
-.skill-pad {
-  padding: 24px;
-  height: 100%;
+.bp-three-cell {
+  padding: 36px 40px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  border-right: 1px dashed var(--rule);
+  border-bottom: 1px dashed var(--rule);
 }
 
-.skill-head {
+.bp-three-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.bp-three-cell:nth-child(n + 4) {
+  border-bottom: none;
+}
+
+.bp-three-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
-  margin-bottom: 18px;
 }
 
-.skill-index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgb(244 156 210 / 0.78);
-}
-
-.skill-title {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-
-.skill-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.skill-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 0;
-  transition: transform 0.25s var(--ease-out-expo);
-}
-
-.skill-row + .skill-row {
-  border-top: 1px solid var(--line-soft);
-}
-
-.skill-row:hover {
-  transform: translate3d(5px, 0, 0);
-}
-
-.skill-name {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: rgb(236 226 255 / 0.85);
-  transition: color 0.2s ease;
-}
-
-.skill-row:hover .skill-name {
-  color: #fff;
-}
-
-.skill-glyph {
-  font-size: 11px;
-  color: rgb(216 200 248 / 0.34);
-  transition: color 0.2s ease, transform 0.25s var(--ease-out-expo);
-}
-
-.skill-row:hover .skill-glyph {
-  color: var(--nebula-peach);
-  transform: translate3d(2px, 0, 0);
-}
-
-/* Marquee block */
-.marquee-block {
-  margin-top: 16px;
-  border-radius: 22px;
-  padding: 28px 0 24px;
-  overflow: hidden;
-}
-
-.marquee-label {
-  margin: 0 28px 14px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgb(244 156 210 / 0.7);
-}
-
-.marquee-block .marquee-label + .marquee {
-  margin-bottom: 24px;
-}
-
-.marquee {
-  overflow: hidden;
-  display: flex;
-}
-
-.marquee-track {
-  display: flex;
-  align-items: center;
+.bp-three-head svg {
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
-  animation: marquee 36s linear infinite;
-  will-change: transform;
+  color: var(--fg-accent);
 }
 
-.marquee-track.reverse {
-  animation-direction: reverse;
+.bp-three-head h3 {
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--fg);
 }
 
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 500;
-  color: rgb(236 226 255 / 0.76);
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.marquee-item:hover {
-  color: #fff;
-}
-
-.marquee-sep {
-  margin: 0 18px;
-  color: rgb(244 156 210 / 0.42);
+.bp-three-cell p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--fg-2);
 }
 
 @media (max-width: 960px) {
-  .skills-grid,
-  .skills-grid.two-up {
+  .bp-three-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bp-three-cell:nth-child(3n) {
+    border-right: 1px dashed var(--rule);
+  }
+
+  .bp-three-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .bp-three-cell:nth-child(n + 4) {
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .bp-three-cell:nth-child(n + 5) {
+    border-bottom: none;
   }
 }
 
-@media (max-width: 620px) {
-  .skills {
-    padding: 52px 20px 60px;
+@media (max-width: 600px) {
+  .bp-three-grid {
+    grid-template-columns: 1fr;
   }
 
-  .skills-grid,
-  .skills-grid.two-up {
-    grid-template-columns: 1fr;
+  .bp-three-cell,
+  .bp-three-cell:nth-child(2n),
+  .bp-three-cell:nth-child(3n) {
+    padding: 26px 24px;
+    border-right: none;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .bp-three-cell:last-child {
+    border-bottom: none;
   }
 }

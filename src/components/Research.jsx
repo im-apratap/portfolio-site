@@ -1,328 +1,392 @@
-import { useState } from 'react';
-import GlassCard from '../ui/GlassCard';
-import Reveal, { SectionHead } from '../ui/Reveal';
+import { BlueprintDivider, CopyButton } from '../ui/Blueprint';
 import './Research.css';
 
-const RESEARCH_EXPERIENCE = [
+const HIGHLIGHTS = [
   {
-    id: 'iit-bhu',
-    institution: 'Indian Institute of Technology (BHU), Varanasi',
-    role: 'Research Intern · AI Security',
-    period: 'Dec 2025 – Present',
-    status: 'Primary Lab',
-    projects: [
-      {
-        title: 'Financial RAG Knowledge Graph Research (FinReflectKG)',
-        period: 'Sep 2026 – Present',
-        points: [
-          'Reproduced FinReflectKG baseline pipelines and injected controlled data-poisoning perturbations across clean vs. poisoned datasets.',
-          'Audited ground truth directly against primary corporate SEC filings to eliminate extraction artifacts and validate benchmark integrity.',
-        ],
-        tags: ['FinReflectKG', 'RAG Poisoning', 'SEC Filings'],
-      },
-      {
-        title: 'Auditing Input-Side Jailbreak Defenses Against Semantic Attacks',
-        period: 'May – Aug 2026 · ACM WebConf ’27 (under review)',
-        points: [
-          'Compiled 13,800 experimental conversations across 6 locally run open-weight LLMs and 6 input-side safeguards (SmoothLLM, Semantic/Self-Denoised Smoothing, Sequential Monitors, Erase-and-Check, Perplexity Filtering).',
-          'Used Wilson score intervals and chi-square tests to expose assumption mismatches under adaptive semantic attacks.',
-        ],
-        tags: ['13,800 Trials', 'Wilson Intervals', 'Chi-Square'],
-      },
-      {
-        title: 'Analysis of LLMs Against Prompt Injection & Jailbreak Attacks',
-        period: 'Dec 2025 – Mar 2026 · LM-SHIELD ’26',
-        points: [
-          'Co-led evaluation of 10 open-source LLMs across 91 prompt-injection & 74 jailbreak scenarios plus 9,900 defended trials (77.7% → 1.2% peak drop).',
-          'Demonstrated orthogonal failure modes (0% prompt-injection vs. 69.2% jailbreak vulnerability) and released curated dataset with full provenance.',
-        ],
-        tags: ['10 LLMs', '9,900 Trials', '98.5% Drop'],
-      },
-    ],
+    title: '9,900 Trials',
+    eyebrow: 'LM-SHIELD ’26',
+    desc: 'Five inference-time safeguards evaluated across six open-source LLMs; peak vulnerability fell from 77.7% to 1.2% (−98.5%).',
+    linkLabel: 'ACM DL',
+    href: 'https://dl.acm.org/doi/10.1145/3803628.3807972',
   },
   {
-    id: 'iit-patna',
-    institution: 'Indian Institute of Technology Patna',
-    role: 'Research Intern · LLM Security',
-    period: 'Nov 2026 – Present',
-    status: 'Active',
-    projects: [
-      {
-        title: 'Comprehensive Evaluation of Multi-Turn Jailbreak Attacks & Defenses',
-        period: 'Aug 2026 – Present',
-        points: [
-          'Systematically benchmarking multi-turn adversarial attack strategies (DAMON, ActorAttack) against conversational safety guardrails across open-weight and aligned LLMs.',
-          'Evaluating robustness and failure modes of multi-turn defenses across extended dialogue horizons in stateful conversation tracking.',
-        ],
-        tags: ['Multi-Turn Attacks', 'DAMON', 'ActorAttack', 'Stateful Guardrails'],
-      },
-    ],
+    title: '13,800 Audits',
+    eyebrow: 'WEBCONF ’27',
+    desc: 'Six input-side defenses audited across 13,800 semantic jailbreak conversations using Wilson intervals and chi-square tests.',
+    linkLabel: 'Read PDF',
+    href: 'https://arxiv.org/pdf/2608.21895',
+  },
+  {
+    title: 'FinReflectKG',
+    eyebrow: 'ACTIVE TRACK',
+    desc: 'Reproduced financial RAG knowledge-graph pipelines under controlled poisoning, verified against primary SEC filings.',
+    linkLabel: 'IIT (BHU)',
+    href: '#about',
+  },
+  {
+    title: '18 Repos',
+    eyebrow: 'OPEN SOURCE',
+    desc: 'Production full-stack, mobile, and Web3 builds spanning DropRoom, SolShare, OmniSplit, and Vibe-Verse.',
+    linkLabel: 'View GitHub',
+    href: 'https://github.com/im-apratap',
+  },
+];
+
+const PIPELINE = [
+  {
+    step: '1 · CURATE',
+    title: 'Attack Scenarios',
+    desc: '91 prompt-injection & 74 jailbreak prompts curated from papers, benchmarks, and real-world variants.',
+  },
+  {
+    step: '2 · BENCHMARK',
+    title: 'Local Evaluation',
+    desc: '9,900 defended trials and 13,800 semantic conversations run across locally hosted open-weight LLMs.',
+  },
+  {
+    step: '3 · VERIFY',
+    title: 'Statistical Rigor',
+    desc: 'Per-model ASR, Wilson score intervals, chi-square tests, and manual SEC filing ground-truth auditing.',
+  },
+  {
+    step: '4 · PUBLISH',
+    title: 'Open Artifacts',
+    desc: 'Published at LM-SHIELD ’26 (ACM AsiaCCS) with a second manuscript under review at ACM WebConf ’27.',
   },
 ];
 
 const PAPERS = [
   {
-    arxivId: '2602.22242',
-    title: 'Analysis of LLMs Against Prompt Injection and Jailbreak Attacks',
-    status: 'published',
-    statusLabel: 'Published',
     venue: 'LM-SHIELD ’26 · ACM AsiaCCS 2026 (pp. 10–21)',
-    date: 'Jun 2026',
-    abstract:
-      'Evaluation of 10 open-source LLMs (Phi, Mistral, DeepSeek-R1, Llama 3.2, Qwen, Gemma) across 91 prompt-injection and 74 jailbreak scenarios, plus 9,900 defended trials spanning five inference-time safeguards.',
-    authors: [
-      { name: 'Piyush Jaiswal', me: false, star: true },
-      { name: 'Aaditya Pratap', me: true, star: true },
-      { name: 'Shreyansh Saraswati' },
-      { name: 'Harsh Kasyap' },
-      { name: 'Somanath Tripathy' },
-    ],
-    authorsNote: '*equal contribution',
+    status: 'Published',
+    arxiv: '2602.22242',
+    title: 'Analysis of LLMs Against Prompt Injection and Jailbreak Attacks',
+    authors: 'Piyush Jaiswal*, Aaditya Pratap*, Shreyansh Saraswati, Harsh Kasyap, Somanath Tripathy (*equal contribution)',
     bars: [
-      { label: 'Unprotected baseline vulnerability', value: '77.7%', pct: 77.7, tone: 'peach' },
-      { label: 'Orthogonal jailbreak failure (0% PI model)', value: '69.2%', pct: 69.2, tone: 'lavender' },
-      { label: 'Best safeguard vulnerability (−98.5%)', value: '1.2%', pct: 2.5, tone: 'rose' },
+      { label: 'Unprotected baseline vulnerability', value: '77.7%', pct: 77.7, color: 'var(--tangerine)' },
+      { label: 'Orthogonal jailbreak failure (0% PI model)', value: '69.2%', pct: 69.2, color: 'var(--moon-light)' },
+      { label: 'Best inference safeguard (−98.5%)', value: '1.2%', pct: 2.5, color: 'var(--success)' },
     ],
-    topics: ['Prompt Injection', '9,900 Trials', 'Orthogonal Failures'],
     primaryLabel: 'ACM DL',
     primaryHref: 'https://dl.acm.org/doi/10.1145/3803628.3807972',
-    abs: 'https://arxiv.org/abs/2602.22242',
+    absHref: 'https://arxiv.org/abs/2602.22242',
   },
   {
-    arxivId: '2608.21895',
-    title:
-      'Breaking the Assumptions: Auditing Input-Side Jailbreak Defenses Against Semantic Attacks',
-    status: 'review',
-    statusLabel: 'Under review',
-    venue: 'ACM Web Conference 2027',
-    date: 'May – Aug 2026',
-    abstract:
-      'Audit of six input-side safeguards across 13,800 conversations on six open-weight LLMs using Wilson score intervals and chi-square tests, exposing how token-space guarantees break under semantic jailbreaks.',
-    authors: [
-      { name: 'Aaditya Pratap', me: true },
-      { name: 'Harsh Kasyap' },
-      { name: 'Somanath Tripathy' },
-    ],
-    authorsNote: null,
+    venue: 'ACM Web Conference 2027 · May – Aug 2026',
+    status: 'Under review',
+    arxiv: '2608.21895',
+    title: 'Breaking the Assumptions: Auditing Input-Side Jailbreak Defenses Against Semantic Attacks',
+    authors: 'Aaditya Pratap, Harsh Kasyap, Somanath Tripathy',
     bars: [
-      { label: 'SmoothLLM attack success rate (ASR)', value: '15.17%', pct: 32, tone: 'peach' },
-      { label: 'Perplexity filtering (0 / 346 detected)', value: '0%', pct: 1.5, tone: 'lavender' },
-      { label: 'Smoothing variants certified cases', value: '0%', pct: 1.5, tone: 'rose' },
+      { label: 'SmoothLLM attack success rate (ASR)', value: '15.17%', pct: 32, color: 'var(--tangerine)' },
+      { label: 'Perplexity filtering (0 / 346 detected)', value: '0%', pct: 1.5, color: 'var(--proto-light)' },
+      { label: 'Smoothing variants certified cases', value: '0%', pct: 1.5, color: 'var(--moon-light)' },
     ],
-    topics: ['13,800 Audits', 'Wilson & Chi-Square', 'Semantic Jailbreaks'],
     primaryLabel: 'Read PDF',
     primaryHref: 'https://arxiv.org/pdf/2608.21895',
-    abs: 'https://arxiv.org/abs/2608.21895',
+    absHref: 'https://arxiv.org/abs/2608.21895',
   },
 ];
 
-const FILTERS = [
-  { id: 'all', label: 'All Work' },
-  { id: 'internships', label: 'Internships (2)' },
-  { id: 'publications', label: 'Publications (2)' },
-];
+const Research = () => (
+  <section id="research" className="bp-research">
+    <div className="bp-section-title-band">
+      <h2>Research &amp; publications</h2>
+      <p>
+        Primary research based at IIT (BHU), Varanasi alongside LLM security work at IIT
+        Patna.
+      </p>
+    </div>
 
-const Research = () => {
-  const [filter, setFilter] = useState('all');
+    <BlueprintDivider />
 
-  const showInternships = filter === 'all' || filter === 'internships';
-  const showPublications = filter === 'all' || filter === 'publications';
-
-  return (
-    <section id="research" className="research">
-      <div className="research-inner">
-        <div className="research-top-bar">
-          <SectionHead
-            index="03"
-            eyebrow="Research"
-            title={
-              <>
-                Published, <span className="serif-hi">not just pushed.</span>
-              </>
-            }
-            description="AI & LLM security research led at IIT (BHU), Varanasi alongside IIT Patna, spanning peer-reviewed and submitted publications."
-          />
-
-          <div className="research-filters" role="tablist" aria-label="Filter research work">
-            {FILTERS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={filter === f.id}
-                className={`filter-pill ${filter === f.id ? 'active' : ''}`}
-                onClick={() => setFilter(f.id)}
-              >
-                {f.label}
-              </button>
-            ))}
+    {/* 50/50 Split Showcase modeled after titon.dev MOON | PROTO */}
+    <div className="bp-split-two">
+      {/* Left: IIT (BHU), Varanasi (PRIMARY LAB — Moon Violet theme) */}
+      <div className="bp-pillar theme-moon">
+        <div className="bp-pillar-head">
+          <div className="bp-pillar-logo">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="24" fill="var(--moon)" fillOpacity="0.18" stroke="var(--moon-light)" strokeWidth="2.5" />
+              <circle cx="38" cy="26" r="14" fill="var(--bg)" />
+              <circle cx="23" cy="21" r="5" fill="var(--moon-light)" />
+              <circle cx="20" cy="40" r="3" fill="var(--tangerine)" />
+            </svg>
+            <span className="bp-pillar-wordmark">IIT (BHU)</span>
           </div>
+          <span className="bp-chip bp-chip-moon">Primary Lab</span>
         </div>
 
-        {showInternships ? (
-          <div className="research-group">
-            <div className="research-subhead">
-              <span className="research-subindex tnum">03.1</span>
-              <span>Research Internships</span>
-            </div>
+        <BlueprintDivider />
 
-            <div className="exp-bento">
-              {RESEARCH_EXPERIENCE.map((exp, index) => (
-                <Reveal key={exp.id} delay={index * 0.05}>
-                  <GlassCard className="exp-card">
-                    <div className="exp-pad">
-                      <div className="pub-top">
-                        <div className="pub-id">
-                          <span className="pub-status published">{exp.status}</span>
-                          <span className="pub-venue">{exp.role}</span>
-                        </div>
-                        <span className="pub-arxiv tnum">{exp.period}</span>
-                      </div>
+        <div className="bp-pillar-body">
+          <p className="bp-eyebrow">AI Security Intern · Dec 2025 – Present</p>
+          <h3 className="bp-pillar-title">Security audits that break assumptions</h3>
+          <p className="bp-pillar-desc">
+            My main research center in Varanasi — spanning prompt-injection &amp; jailbreak
+            benchmarking, input-side defense auditing, and financial RAG knowledge-graph
+            poisoning verified against primary corporate SEC filings.
+          </p>
 
-                      <h3 className="pub-title">{exp.institution}</h3>
+          <ul className="bp-check-list">
+            <li>
+              <span className="bp-check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Co-led 10-model evaluation (91 PI + 74 jailbreak, 9,900 defended trials)</span>
+            </li>
+            <li>
+              <span className="bp-check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Audited 6 defenses across 13,800 conversations (ACM WebConf ’27 review)</span>
+            </li>
+            <li>
+              <span className="bp-check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Reproduced FinReflectKG pipelines under controlled KG data poisoning</span>
+            </li>
+          </ul>
 
-                      <div className="exp-projects">
-                        {exp.projects.map((proj) => (
-                          <div key={proj.title} className="exp-project">
-                            <div className="exp-project-head">
-                              <h4 className="exp-project-title">{proj.title}</h4>
-                              <span className="exp-project-period tnum">{proj.period}</span>
-                            </div>
-                            <ul className="exp-points">
-                              {proj.points.map((pt) => (
-                                <li key={pt}>{pt}</li>
-                              ))}
-                            </ul>
-                            <div className="pub-topics">
-                              {proj.tags.map((tag) => (
-                                <span key={tag} className="pub-chip">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </GlassCard>
-                </Reveal>
-              ))}
-            </div>
+          <div className="bp-codebox">
+            <pre>
+              <span className="bp-code-kw">doi</span>{' '}
+              10.1145/3803628.3807972{' '}
+              <span className="bp-code-num">--arxiv 2602.22242</span>
+            </pre>
+            <CopyButton
+              text="https://dl.acm.org/doi/10.1145/3803628.3807972"
+              label="Copy ACM DOI URL"
+            />
           </div>
-        ) : null}
 
-        {showPublications ? (
-          <div className="research-group">
-            <div className="research-subhead">
-              <span className="research-subindex tnum">03.2</span>
-              <span>Publications &amp; Benchmarks</span>
-            </div>
-
-            <div className="papers-bento">
-              {PAPERS.map((paper, index) => (
-                <Reveal key={paper.arxivId} delay={index * 0.05}>
-                  <GlassCard className="pub-card">
-                    <div className="pub-pad">
-                      <div className="pub-top">
-                        <div className="pub-id">
-                          <span className={`pub-status ${paper.status}`}>{paper.statusLabel}</span>
-                          <span className="pub-venue">{paper.venue}</span>
-                        </div>
-                        <span className="pub-arxiv tnum">arXiv:{paper.arxivId}</span>
-                      </div>
-
-                      <h3 className="pub-title">{paper.title}</h3>
-
-                      <p className="pub-authors">
-                        {paper.authors.map((author, i) => (
-                          <span key={author.name}>
-                            {i > 0 ? <span className="pub-author-sep"> · </span> : null}
-                            <span className={`pub-author ${author.me ? 'me' : ''}`}>
-                              {author.name}
-                              {author.star ? '*' : ''}
-                            </span>
-                          </span>
-                        ))}
-                        {paper.authorsNote ? (
-                          <span className="pub-authors-note"> — {paper.authorsNote}</span>
-                        ) : null}
-                      </p>
-
-                      <p className="pub-abstract">{paper.abstract}</p>
-
-                      {/* Benchmark Micro-Bars */}
-                      <div className="bench-box">
-                        {paper.bars.map((bar) => (
-                          <div key={bar.label} className="bench-row">
-                            <div className="bench-meta">
-                              <span className="bench-label">{bar.label}</span>
-                              <span className="bench-val tnum">{bar.value}</span>
-                            </div>
-                            <div className="bench-track" aria-hidden>
-                              <div
-                                className={`bench-fill ${bar.tone}`}
-                                style={{ width: `${bar.pct}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="pub-topics">
-                        {paper.topics.map((topic) => (
-                          <span key={topic} className="pub-chip">
-                            {topic}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="pub-actions">
-                        <a
-                          href={paper.primaryHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="pub-link primary"
-                        >
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            aria-hidden
-                          >
-                            <path
-                              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <polyline points="14 2 14 8 20 8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                          <span>{paper.primaryLabel}</span>
-                        </a>
-                        <a
-                          href={paper.abs}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="pub-link secondary"
-                        >
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                            <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                          <span>Cite on arXiv</span>
-                        </a>
-                      </div>
-                    </div>
-                  </GlassCard>
-                </Reveal>
-              ))}
-            </div>
+          <div className="bp-pillar-actions">
+            <a
+              href="https://dl.acm.org/doi/10.1145/3803628.3807972"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bp-btn sm moon"
+            >
+              <span>Read ACM DL</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="https://arxiv.org/abs/2602.22242"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bp-link"
+            >
+              Cite on arXiv
+            </a>
           </div>
-        ) : null}
+        </div>
       </div>
-    </section>
-  );
-};
+
+      {/* Right: IIT Patna (Proto Pink theme) */}
+      <div className="bp-pillar theme-proto">
+        <div className="bp-pillar-head">
+          <div className="bp-pillar-logo">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path
+                d="M32 8 Q37 27 56 32 Q37 37 32 56 Q27 37 8 32 Q27 27 32 8 Z"
+                fill="var(--proto)"
+                fillOpacity="0.24"
+                stroke="var(--proto-light)"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              <circle cx="32" cy="32" r="5" fill="var(--proto-light)" />
+            </svg>
+            <span className="bp-pillar-wordmark">IIT PATNA</span>
+          </div>
+          <span className="bp-chip">Active</span>
+        </div>
+
+        <BlueprintDivider />
+
+        <div className="bp-pillar-body">
+          <p className="bp-eyebrow">LLM Security Intern · Nov 2026 – Present</p>
+          <h3 className="bp-pillar-title">Multi-turn jailbreaks across horizons</h3>
+          <p className="bp-pillar-desc">
+            Investigating how evolving multi-turn adversarial conversations bypass modern
+            safety guardrails — testing open-weight and aligned LLMs over extended stateful
+            dialogue tracks.
+          </p>
+
+          <ul className="bp-check-list">
+            <li>
+              <span className="bp-check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Benchmarking DAMON &amp; ActorAttack multi-turn strategies</span>
+            </li>
+            <li>
+              <span className="bp-check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Stress-testing conversational safety guardrails over long horizons</span>
+            </li>
+            <li>
+              <span className="bp-check-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                  <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>Mapping structural failure modes in stateful dialogue tracking</span>
+            </li>
+          </ul>
+
+          <div className="bp-codebox">
+            <pre>
+              <span className="bp-code-kw">arxiv</span>{' '}
+              2608.21895{' '}
+              <span className="bp-code-num">--venue webconf-2027</span>
+            </pre>
+            <CopyButton
+              text="https://arxiv.org/abs/2608.21895"
+              label="Copy arXiv 2608.21895 URL"
+            />
+          </div>
+
+          <div className="bp-pillar-actions">
+            <a
+              href="https://arxiv.org/pdf/2608.21895"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bp-btn sm proto"
+            >
+              <span>Read WebConf PDF</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="https://arxiv.org/abs/2608.21895"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bp-link"
+            >
+              Cite on arXiv
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <BlueprintDivider />
+
+    {/* 4-column Highlights Row */}
+    <div className="bp-four-grid">
+      {HIGHLIGHTS.map((item) => (
+        <div key={item.title} className="bp-four-cell">
+          <div className="bp-four-head">
+            <span className="bp-four-title">{item.title}</span>
+          </div>
+          <p className="bp-four-eyebrow">{item.eyebrow}</p>
+          <p className="bp-four-desc">{item.desc}</p>
+          <a
+            href={item.href}
+            className="bp-four-link"
+            {...(item.href.startsWith('http')
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
+          >
+            <span>{item.linkLabel}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <BlueprintDivider />
+
+    {/* "Better together" 4-step pipeline + Publications benchmark cards */}
+    <div className="bp-pipeline-section">
+      <h3 className="bp-sub-display">How every audit runs</h3>
+
+      <div className="bp-pipeline-grid">
+        {PIPELINE.map((item, idx) => (
+          <div key={item.step} className="bp-pipeline-step-wrap">
+            <div className="bp-pipeline-card">
+              <p className="bp-pipeline-step">{item.step}</p>
+              <h4>{item.title}</h4>
+              <p>{item.desc}</p>
+            </div>
+            {idx < PIPELINE.length - 1 ? (
+              <span className="bp-pipeline-arrow" aria-hidden="true">
+                →
+              </span>
+            ) : null}
+          </div>
+        ))}
+      </div>
+
+      <div className="bp-papers-grid">
+        {PAPERS.map((paper) => (
+          <article key={paper.arxiv} className="bp-paper-card">
+            <div className="bp-paper-top">
+              <span className={`bp-chip ${paper.status === 'Published' ? 'bp-chip-moon' : ''}`}>
+                {paper.status}
+              </span>
+              <span className="bp-paper-arxiv tnum">arXiv:{paper.arxiv}</span>
+            </div>
+            <p className="bp-paper-venue">{paper.venue}</p>
+            <h4 className="bp-paper-title">{paper.title}</h4>
+            <p className="bp-paper-authors">{paper.authors}</p>
+
+            <div className="bp-bench">
+              {paper.bars.map((bar) => (
+                <div key={bar.label} className="bp-bench-row">
+                  <div className="bp-bench-meta">
+                    <span>{bar.label}</span>
+                    <strong className="tnum">{bar.value}</strong>
+                  </div>
+                  <div className="bp-bench-track" aria-hidden="true">
+                    <div
+                      className="bp-bench-fill"
+                      style={{ width: `${bar.pct}%`, backgroundColor: bar.color }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="bp-paper-actions">
+              <a
+                href={paper.primaryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bp-btn sm secondary"
+              >
+                {paper.primaryLabel}
+              </a>
+              <a
+                href={paper.absHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bp-link"
+              >
+                arXiv abstract
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Research;

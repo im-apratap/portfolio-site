@@ -1,168 +1,72 @@
-import { useState } from 'react';
-import GlassCard from '../ui/GlassCard';
-import Reveal, { SectionHead } from '../ui/Reveal';
+import { BlueprintDivider } from '../ui/Blueprint';
 import './Skills.css';
 
-const SKILL_CATEGORIES = [
+const CAPABILITIES = [
   {
-    group: 'security',
     title: 'LLM Security',
-    skills: [
-      'Prompt Injection',
-      'Jailbreak Evaluation',
-      'Multi-Turn Attacks',
-      'Adversarial Testing',
-      'Defense Benchmarking',
-    ],
+    icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+    desc: 'Prompt injection, jailbreak evaluation, multi-turn attacks (DAMON, ActorAttack), adversarial testing, and safety guardrail benchmarking.',
   },
   {
-    group: 'security',
     title: 'AI / ML & Research',
-    skills: [
-      'PyTorch & TensorFlow',
-      'Hugging Face & Transformers',
-      'RAG & Knowledge Graphs',
-      'Wilson Score Intervals',
-      'Chi-Square Hypothesis Tests',
-    ],
+    icon: 'M9 3h6v4H9zM5 17h14M12 7v10M4 11h16',
+    desc: 'PyTorch, TensorFlow, Hugging Face, Transformers, scikit-learn, RAG pipelines, FinReflectKG knowledge graphs, NLP, and speech processing.',
   },
   {
-    group: 'fullstack',
+    title: 'Statistical Rigor',
+    icon: 'M3 3v18h18M7 16l4-5 4 3 5-7',
+    desc: 'Experimental design, Wilson score intervals, chi-square hypothesis tests, per-model ASR reporting, and manual SEC ground-truth auditing.',
+  },
+  {
     title: 'Backend & Data',
-    skills: [
-      'Node.js & Express',
-      'PostgreSQL & Prisma ORM',
-      'Supabase (RLS)',
-      'MongoDB',
-      'REST APIs & WebSockets',
-    ],
+    icon: 'M4 6h16M4 12h16M4 18h16',
+    desc: 'Node.js, Express, REST APIs, WebSockets, PostgreSQL, Prisma ORM, Supabase (RLS policies & buckets), and MongoDB.',
   },
   {
-    group: 'fullstack',
     title: 'Frontend & Mobile',
-    skills: ['React', 'React Native', 'TypeScript', 'Tailwind CSS', 'Next.js'],
+    icon: 'M3 5h18v14H3zM8 21h8M12 19v2',
+    desc: 'React, React Native, Expo, TypeScript, JavaScript, Tailwind CSS, Next.js, and responsive drafting/interface architecture.',
   },
   {
-    group: 'infra',
-    title: 'Web3 & Systems',
-    skills: ['Solana Web3.js', 'Anchor Framework', 'Rust', 'C++', 'Python'],
-  },
-  {
-    group: 'infra',
-    title: 'Infra & Tooling',
-    skills: ['Docker', 'Kubernetes', 'Linux', 'Git & GitHub', 'Speech Processing'],
+    title: 'Web3, Systems & Infra',
+    icon: 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+    desc: 'Solana Web3.js, Anchor Framework, Rust, C++, Python, Docker, Kubernetes, Linux, Git, and GitHub.',
   },
 ];
 
-const TECH_MARQUEE = [
-  'PyTorch', 'TensorFlow', 'Hugging Face', 'Transformers', 'scikit-learn',
-  'RAG', 'React', 'Node.js', 'Supabase', 'PostgreSQL', 'Prisma ORM',
-  'MongoDB', 'React Native', 'Solana Web3.js', 'Anchor', 'Docker',
-  'Kubernetes', 'Linux', 'Git',
-];
-
-const LANG_MARQUEE = ['Python', 'C++', 'TypeScript', 'JavaScript', 'Rust'];
-
-const SKILL_FILTERS = [
-  { id: 'all', label: 'All (6)' },
-  { id: 'security', label: 'Security & AI' },
-  { id: 'fullstack', label: 'Full-Stack' },
-  { id: 'infra', label: 'Web3 & Infra' },
-];
-
-const MarqueeBand = ({ items, reverse = false, speed = 36 }) => {
-  const doubled = [...items, ...items];
-  return (
-    <div className="marquee mask-fade-x">
-      <div
-        className={`marquee-track ${reverse ? 'reverse' : ''}`}
-        style={{ animationDuration: `${speed}s` }}
-      >
-        {doubled.map((item, i) => (
-          <span key={`${item}-${i}`} className="marquee-item">
-            {item}
-            <span className="marquee-sep" aria-hidden>·</span>
-          </span>
-        ))}
-      </div>
+const Skills = () => (
+  <section id="skills" className="bp-skills">
+    <div className="bp-section-title-band">
+      <h2>What I build with</h2>
+      <p>
+        Every capability below ships in published research audits or deployed software.
+      </p>
     </div>
-  );
-};
 
-const Skills = () => {
-  const [filter, setFilter] = useState('all');
+    <BlueprintDivider />
 
-  const visibleCategories =
-    filter === 'all'
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((c) => c.group === filter);
-
-  return (
-    <section id="skills" className="skills">
-      <div className="skills-inner">
-        <div className="skills-top-bar">
-          <SectionHead
-            index="04"
-            eyebrow="Skills"
-            title={
-              <>
-                Every tool ships in real projects —{' '}
-                <span className="serif-hi">not a roadmap.</span>
-              </>
-            }
-            description="The research stack, statistical tooling, and production systems I reach for across LLM safety audits and full-stack builds."
-          />
-
-          <div className="skills-filters" role="tablist" aria-label="Filter skill domains">
-            {SKILL_FILTERS.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                role="tab"
-                aria-selected={filter === f.id}
-                className={`filter-pill ${filter === f.id ? 'active' : ''}`}
-                onClick={() => setFilter(f.id)}
-              >
-                {f.label}
-              </button>
-            ))}
+    <div className="bp-three-grid">
+      {CAPABILITIES.map((cap) => (
+        <div key={cap.title} className="bp-three-cell">
+          <div className="bp-three-head">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d={cap.icon} />
+            </svg>
+            <h3>{cap.title}</h3>
           </div>
+          <p>{cap.desc}</p>
         </div>
-
-        <div className={`skills-grid ${visibleCategories.length === 2 ? 'two-up' : ''}`}>
-          {visibleCategories.map((category, index) => (
-            <Reveal key={category.title} delay={(index % 3) * 0.05}>
-              <GlassCard className="skill-card">
-                <div className="skill-pad">
-                  <div className="skill-head">
-                    <span className="skill-index tnum">{String(index + 1).padStart(2, '0')}</span>
-                    <h3 className="skill-title">{category.title}</h3>
-                  </div>
-                  <div className="skill-list">
-                    {category.skills.map((skill) => (
-                      <div key={skill} className="skill-row">
-                        <span className="skill-name">{skill}</span>
-                        <span className="skill-glyph" aria-hidden>▸</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </GlassCard>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={0.08}>
-          <div className="marquee-block glass">
-            <p className="marquee-label">Technologies I work with</p>
-            <MarqueeBand items={TECH_MARQUEE} speed={42} />
-            <p className="marquee-label">Languages I know</p>
-            <MarqueeBand items={LANG_MARQUEE} reverse speed={24} />
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-};
+      ))}
+    </div>
+  </section>
+);
 
 export default Skills;
